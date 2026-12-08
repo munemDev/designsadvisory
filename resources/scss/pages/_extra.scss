@@ -1,0 +1,17 @@
+// Small additions for pages added after the initial design pass.
+.filter-bar a { border: 1.5px solid var(--line); background: #fff; border-radius: var(--radius-pill); padding: .55rem 1.1rem; font-weight: 700; font-size: var(--fs-sm); color: var(--ink); text-decoration: none; }
+.filter-bar a:hover, .filter-bar a.is-active { background: var(--ink); color: #fff; border-color: var(--ink); }
+.feature-card { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 1.5rem; display: grid; gap: .5rem; align-content: start; }
+.feature-card > svg { width: 28px; height: 28px; color: var(--primary); }
+.feature-card h3 { font-size: var(--fs-lg); margin: 0; }
+.feature-card p { margin: 0; color: var(--muted); font-size: var(--fs-sm); }
+.faq-list .accordion-button { font-weight: 700; background: transparent; box-shadow: none; }
+.faq-list .accordion-item { background: transparent; border-color: var(--line); }
+.anim-demo { padding: 1rem; }
+.anim-demo svg { width: 100%; height: auto; animation: animPulse 3s var(--ease-out) infinite; }
+@keyframes animPulse { 0%, 100% { transform: scale(.96); opacity: .85; } 50% { transform: scale(1); opacity: 1; } }
+.reduced-motion .anim-demo svg { animation: none; }
+.panel { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(1rem, 2.5vw, 1.5rem); }
+// Wide gutters exceed the container padding on phones (caused 8px horizontal scroll at 375px).
+@include media-breakpoint-down(md) { .row.g-5, .row.gx-5 { --bs-gutter-x: 1.5rem; } }
+html, body { overflow-x: clip; }

@@ -1,0 +1,103 @@
+// ------------------------------------------------------------------
+// Design tokens. Sass values feed Bootstrap; CSS custom properties are the
+// runtime source for components (brand colours can be overridden per site
+// from Admin → Settings via the inline :root block in the layout).
+// ------------------------------------------------------------------
+
+// Palette
+$ink: #101820;
+$ink-2: #344054;
+$paper: #FFFFFF;
+$paper-2: #F7F8FA;
+$line: #E6E9EE;
+$muted: #667085;
+$primary: #00C896;
+$secondary: #0B8F6E;
+$highlight: #EAFBF5;
+$mint: #EAFBF5;
+$danger: #CA4949;
+$lime: #B3C414;
+$red: #E5404F;
+$white: #FFFFFF;
+
+// Typography
+$font-display: 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
+$font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+// Layout
+$container-max: 1320px;
+$container-wide: 1680px;
+$container-narrow: 760px;
+$radius-sm: 8px;
+$radius: 12px;
+$radius-lg: 20px;
+$radius-pill: 999px;
+
+// Motion
+$ease-out: cubic-bezier(.16, 1, .3, 1);
+$dur-fast: .18s;
+$dur: .35s;
+$dur-slow: .7s;
+
+// Breakpoints (Bootstrap names) + extra large screens
+$grid-breakpoints: (xs: 0, sm: 576px, md: 768px, lg: 1024px, xl: 1280px, xxl: 1440px, xxxl: 1920px);
+$container-max-widths: (sm: 540px, md: 720px, lg: 960px, xl: 1200px, xxl: $container-max);
+
+:root {
+  --ink: #{$ink};
+  --ink-2: #{$ink-2};
+  --paper: #{$paper};
+  --paper-2: #{$paper-2};
+  --line: #{$line};
+  --muted: #{$muted};
+  --primary: #{$primary};
+  --primary-ink: #{$white};
+  --secondary: #{$secondary};
+  --highlight: #{$highlight};
+  --mint: #{$mint};
+  --danger: #{$danger};
+
+  --font-display: #{$font-display};
+  --font-body: #{$font-body};
+
+  // Fluid type scale (320px → 1680px)
+  --fs-xs: clamp(.75rem, .72rem + .1vw, .8125rem);
+  --fs-sm: clamp(.875rem, .85rem + .1vw, .9375rem);
+  --fs-base: clamp(1rem, .97rem + .15vw, 1.0625rem);
+  --fs-lg: clamp(1.125rem, 1.05rem + .35vw, 1.3125rem);
+  --fs-h4: clamp(1.25rem, 1.1rem + .6vw, 1.625rem);
+  --fs-h3: clamp(1.3rem, 1.1rem + .7vw, 1.75rem);
+  --fs-h2: clamp(2rem, 1.4rem + 2vw, 3.4rem);
+  --fs-h1: clamp(2.4rem, 1.5rem + 3.4vw, 4.9rem);
+  --fs-display: clamp(3rem, 1.4rem + 6.8vw, 8.5rem);
+
+  // Fluid spacing
+  --space-1: clamp(.25rem, .2rem + .2vw, .375rem);
+  --space-2: clamp(.5rem, .4rem + .3vw, .75rem);
+  --space-3: clamp(.75rem, .6rem + .6vw, 1.25rem);
+  --space-4: clamp(1rem, .8rem + 1vw, 2rem);
+  --space-5: clamp(1.5rem, 1rem + 2vw, 3rem);
+  --space-6: clamp(2.5rem, 1.5rem + 4vw, 5.5rem);
+  --section-y: clamp(4rem, 2.5rem + 4vw, 7.25rem);
+
+  --radius-sm: #{$radius-sm};
+  --radius: #{$radius};
+  --radius-lg: #{$radius-lg};
+  --radius-pill: #{$radius-pill};
+
+  --shadow-sm: 0 1px 2px rgba(16, 24, 32, .06), 0 2px 8px rgba(16, 24, 32, .04);
+  --shadow: 0 10px 30px -12px rgba(16, 24, 32, .18);
+  --shadow-lg: 0 30px 60px -24px rgba(16, 24, 32, .28);
+
+  --container: #{$container-max};
+  --container-wide: #{$container-wide};
+  --container-narrow: #{$container-narrow};
+  --header-h: 84px;
+  --lime: #{$lime};
+  --red: #{$red};
+
+  --ease-out: #{$ease-out};
+  --dur-fast: #{$dur-fast};
+  --dur: #{$dur};
+  --dur-slow: #{$dur-slow};
+}

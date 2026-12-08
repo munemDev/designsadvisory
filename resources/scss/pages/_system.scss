@@ -1,0 +1,94 @@
+// =====================================================================
+// Design system layer — applied site-wide on top of the component styles so
+// inner pages, the brief, the logo maker and checkout share one premium look.
+// =====================================================================
+
+body { font-family: var(--font-body); color: var(--ink); background: #fff; }
+h1, h2, h3, h4, h5, .h1, .h2, .h3, .h4, .h5 { font-family: var(--font-display); font-weight: 800; letter-spacing: -.03em; line-height: 1.1; font-variation-settings: normal; }
+h1, .h1 { letter-spacing: -.04em; }
+p { line-height: 1.65; }
+::selection { background: var(--primary); color: #fff; }
+:focus-visible { outline-color: var(--primary); }
+.container-wide { max-width: calc(1320px + 2 * clamp(1rem, 4vw, 2.5rem)); }
+.text-primary-brand { color: var(--secondary) !important; }
+.serif-i { font-family: inherit; font-style: normal; font-weight: inherit; letter-spacing: inherit; color: var(--primary); }
+
+// Section labels used by inner pages
+.eyebrow { font-family: var(--font-display); color: var(--secondary); font-weight: 800; letter-spacing: .14em; font-size: .78rem; }
+.eyebrow::before { width: 22px; height: 2px; border-radius: 2px; background: var(--primary); }
+.section--dark { background: var(--ink); }
+.section--dark .eyebrow { color: var(--primary); }
+.section--tint { background: var(--paper-2); }
+.section-head h2 { font-size: var(--fs-h2); letter-spacing: -.035em; line-height: 1.06; }
+.lead { color: var(--ink-2); font-weight: 400; }
+.underline-mark { background: linear-gradient(transparent 62%, rgba(0,200,150,.3) 0); }
+
+// Inner page heroes — soft mint wash instead of a flat block
+.page-hero { background: linear-gradient(180deg, #F2FCF8 0%, rgba(255,255,255,0) 100%); padding-top: clamp(2.5rem, 2rem + 4vw, 6rem); }
+.page-hero h1 { font-size: clamp(2.3rem, 1.5rem + 3vw, 4.2rem); line-height: 1.04; }
+.page-hero .lead { font-size: var(--fs-lg); }
+.breadcrumbs, .breadcrumb { font-size: .85rem; }
+
+// Cards / panels
+.feature-card, .panel, .why-item, .p-card, .price-card, .review, .faq-list details, .empty-state { border-radius: 20px; }
+.review { border-color: var(--line); }
+.review blockquote { font-size: 1.05rem; font-weight: 400; }
+.review__avatar { background: var(--mint) !important; color: var(--secondary) !important; }
+.empty-state { background: var(--paper-2); border: 1px dashed #D0D5DD; color: var(--muted); padding: 2rem; text-align: center; }
+
+// Forms
+.form-label { font-family: var(--font-display); font-weight: 700; font-size: .88rem; color: var(--ink); margin-bottom: .45rem; }
+.form-control, .form-select { border: 1px solid #D0D5DD; border-radius: 12px; min-height: 50px; padding: .7rem .95rem; background-color: #fff; color: var(--ink); box-shadow: 0 1px 2px rgba(16,24,32,.04); transition: border-color var(--dur-fast), box-shadow var(--dur-fast); }
+textarea.form-control { min-height: 130px; }
+.form-control::placeholder { color: #98A2B3; }
+.form-control:hover, .form-select:hover { border-color: #98A2B3; }
+.form-control:focus, .form-select:focus { border-color: var(--primary); box-shadow: 0 0 0 4px rgba(0,200,150,.16); }
+.form-control.is-invalid, .form-select.is-invalid { border-color: var(--danger); box-shadow: 0 0 0 4px rgba(202,73,73,.12); }
+.form-check-input { border-color: #D0D5DD; border-radius: 6px; }
+.form-check-input:checked { background-color: var(--primary); border-color: var(--primary); }
+.form-check-input:focus { border-color: var(--primary); box-shadow: 0 0 0 4px rgba(0,200,150,.16); }
+.consent-box { background: var(--paper-2); border: 1px solid var(--line); border-radius: 14px; }
+.chip span { border-radius: 10px; border: 1px solid #D0D5DD; padding: .55rem 1rem; }
+.chip:hover span { border-color: var(--primary); }
+.chip input:checked + span { background: var(--mint); color: var(--secondary); border-color: var(--primary); box-shadow: inset 0 0 0 1px var(--primary); }
+.choice__body { border: 1px solid var(--line); border-radius: 16px; }
+.choice:hover .choice__body { border-color: rgba(0,200,150,.55); box-shadow: 0 12px 28px -18px rgba(16,24,32,.3); }
+.choice input:checked + .choice__body { border-color: var(--primary); box-shadow: 0 0 0 2px var(--primary), 0 16px 30px -20px rgba(0,200,150,.6); background: linear-gradient(180deg, #F2FCF8, #fff); }
+.choice input:checked + .choice__body::after { background-color: var(--primary); }
+.choice__art { border-radius: 10px; }
+.form-card { border-radius: 22px; border-color: var(--line); }
+.input-xl { border: 1px solid var(--line); border-radius: 18px; box-shadow: 0 24px 50px -24px rgba(16,24,32,.28); }
+.input-xl:focus-within { border-color: var(--primary); box-shadow: 0 0 0 4px rgba(0,200,150,.18), 0 24px 50px -24px rgba(16,24,32,.28); }
+.field-error { color: var(--danger); }
+
+// Tabs & filters
+.pill-tabs .nav-link, .price-tabs .nav-link { border-radius: 10px; font-family: var(--font-display); font-weight: 700; }
+.pill-tabs .nav-link.active, .price-tabs .nav-link.active { background: var(--ink); color: #fff; }
+.filter-bar button, .filter-bar a { border-radius: 999px; font-family: var(--font-display); font-weight: 700; }
+.filter-bar [aria-pressed="true"], .filter-bar .is-active, .filter-bar .active { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+// Progress (brief + logo maker)
+.progress { background: var(--paper-2); border-radius: 999px; }
+.progress-bar { background: linear-gradient(90deg, #00C896, #10B5C8); }
+
+.badge-sample { background: rgba(16,24,32,.8); border-radius: 999px; }
+
+// Photographic hero media for service and inner pages
+.service-hero-media { position: relative; margin: 0; border-radius: 28px; overflow: visible; }
+.service-hero-media > img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 28px; box-shadow: 0 40px 80px -40px rgba(16,24,32,.5); }
+.service-hero-media__chip { position: absolute; left: -6%; bottom: -8%; width: 44%; border-radius: 18px; overflow: hidden; border: 6px solid #fff; background: #fff; box-shadow: 0 30px 50px -24px rgba(16,24,32,.45); }
+.service-hero-media__chip svg { display: block; width: 100%; height: auto; }
+@include media-breakpoint-down(lg) { .service-hero-media__chip { left: 4%; } }
+.media-frame { border-radius: 28px; overflow: hidden; box-shadow: 0 40px 80px -40px rgba(16,24,32,.4); }
+
+// Fixes for inner-page components after the light theme
+.timeline { list-style: none; padding: 0; margin: 0; }
+.timeline__item { align-items: start; }
+.timeline__item::before { grid-row: span 2; }
+.timeline__item h3, .timeline__item p { grid-column: 2; }
+.page-hero .timeline { background: #fff; border: 1px solid var(--line); border-radius: 22px; padding: .5rem 1.5rem; box-shadow: 0 30px 60px -40px rgba(16,24,32,.35); }
+.page-hero .timeline__item:last-child { border-bottom: 0; }
+.page-hero--split { align-items: start; }
+.page-hero .join__perk { background: #fff; border: 1px solid var(--line); border-radius: 18px; box-shadow: 0 20px 40px -30px rgba(16,24,32,.3); }
+.page-hero .join__perk strong { color: var(--ink); font-family: var(--font-display); }
+.page-hero .join__perk p { color: var(--muted); }

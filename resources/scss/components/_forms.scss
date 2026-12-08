@@ -1,0 +1,39 @@
+.form-control, .form-select { font-size: var(--fs-base); }
+.form-control::placeholder { color: #A39B92; }
+.form-label { font-size: var(--fs-sm); }
+.form-text { color: var(--muted); }
+.form-check-input { width: 1.2em; height: 1.2em; margin-top: .2em; border-color: #BDB4A8; }
+.form-check-input:checked { background-color: var(--ink); border-color: var(--ink); }
+.form-check-label { font-size: var(--fs-sm); }
+.field-error { color: var(--danger); font-size: var(--fs-xs); font-weight: 600; margin-top: .35rem; }
+.is-invalid ~ .field-error, .field-error { display: block; }
+.hp-field { position: absolute !important; left: -10000px !important; width: 1px; height: 1px; overflow: hidden; }
+.consent-box { background: var(--paper-2); border-radius: var(--radius-sm); padding: 1rem 1.1rem; display: grid; gap: .6rem; }
+.consent-box .form-check-label { color: var(--ink-2); line-height: 1.45; }
+.form-card { background: #fff; border: 1px solid var(--line); border-radius: var(--radius-lg); padding: clamp(1.25rem, 3vw, 2.5rem); box-shadow: var(--shadow-sm); }
+.section--dark .form-card { color: var(--ink); }
+.input-xl { display: flex; align-items: center; gap: .5rem; background: #fff; border-radius: var(--radius-pill); padding: .45rem .45rem .45rem 1.4rem; box-shadow: var(--shadow); border: 1.5px solid var(--ink); }
+.input-xl input { border: 0; outline: 0; flex: 1; min-width: 0; font-size: var(--fs-lg); font-weight: 600; background: transparent; color: var(--ink); }
+.input-xl input::placeholder { color: #A39B92; font-weight: 500; }
+.input-xl:focus-within { box-shadow: 0 0 0 4px color-mix(in srgb, var(--primary) 30%, transparent), var(--shadow); }
+@include media-breakpoint-down(sm) { .input-xl { flex-direction: column; border-radius: var(--radius); padding: .75rem; align-items: stretch; } .input-xl input { padding: .5rem .25rem; } }
+.choice-grid { display: grid; gap: .75rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 150px), 1fr)); }
+.choice { position: relative; }
+.choice input { position: absolute; opacity: 0; inset: 0; cursor: pointer; z-index: 1; }
+.choice__body { height: 100%; border: 1.5px solid var(--line); background: #fff; border-radius: var(--radius); padding: 1rem; display: flex; flex-direction: column; gap: .5rem; transition: border-color var(--dur-fast), box-shadow var(--dur-fast), transform var(--dur-fast) var(--ease-out); }
+.choice__body strong { font-size: var(--fs-sm); }
+.choice__body small { color: var(--muted); font-size: var(--fs-xs); line-height: 1.4; }
+.choice__art { aspect-ratio: 3/2; border-radius: var(--radius-sm); background: var(--paper-2); display: grid; place-items: center; overflow: hidden; }
+.choice__art svg { width: 100%; height: 100%; }
+.choice:hover .choice__body { border-color: #BDB4A8; }
+.choice input:checked + .choice__body { border-color: var(--ink); box-shadow: 0 0 0 1.5px var(--ink); transform: translateY(-2px); }
+.choice input:checked + .choice__body::after { content: ''; position: absolute; top: .65rem; right: .65rem; width: 22px; height: 22px; border-radius: 50%; background: var(--ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3'%3E%3Cpath d='M5 12l5 5L20 7'/%3E%3C/svg%3E") center/14px no-repeat; }
+.choice input:focus-visible + .choice__body { outline: 3px solid var(--secondary); outline-offset: 2px; }
+.chip-group { display: flex; flex-wrap: wrap; gap: .5rem; }
+.chip { position: relative; }
+.chip input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
+.chip span { display: inline-flex; align-items: center; gap: .4rem; padding: .5rem .95rem; border-radius: var(--radius-pill); border: 1.5px solid var(--line); background: #fff; font-weight: 600; font-size: var(--fs-sm); transition: all var(--dur-fast); }
+.chip input:checked + span { background: var(--ink); color: #fff; border-color: var(--ink); }
+.chip input:focus-visible + span { outline: 3px solid var(--secondary); outline-offset: 2px; }
+.swatch-row { display: flex; height: 36px; border-radius: 8px; overflow: hidden; }
+.swatch-row span { flex: 1; }

@@ -1,0 +1,338 @@
+[
+  {
+    "cat": "logo-design",
+    "slug": "really-by-relle-logo",
+    "title": "Really by Relle",
+    "image": "assets/images/portfolio/work/logo-design/really-by-relle-logo.webp",
+    "width": 800,
+    "height": 576,
+    "sort": 1
+  },
+  {
+    "cat": "logo-design",
+    "slug": "motortranusa-logo",
+    "title": "MotorTranUSA",
+    "image": "assets/images/portfolio/work/logo-design/motortranusa-logo.webp",
+    "width": 800,
+    "height": 576,
+    "sort": 2
+  },
+  {
+    "cat": "logo-design",
+    "slug": "visionary-house-logo",
+    "title": "Visionary House",
+    "image": "assets/images/portfolio/work/logo-design/visionary-house-logo.webp",
+    "width": 800,
+    "height": 576,
+    "sort": 3
+  },
+  {
+    "cat": "logo-design",
+    "slug": "alpha-elite-logo",
+    "title": "Alpha Elite Boxing & Fitness",
+    "image": "assets/images/portfolio/work/logo-design/alpha-elite-logo.webp",
+    "width": 800,
+    "height": 576,
+    "sort": 4
+  },
+  {
+    "cat": "logo-design",
+    "slug": "panchos-logo",
+    "title": "Pancho's Mexican Food Truck",
+    "image": "assets/images/portfolio/work/logo-design/panchos-logo.webp",
+    "width": 800,
+    "height": 576,
+    "sort": 5
+  },
+  {
+    "cat": "logo-design",
+    "slug": "steel-fishing-logo",
+    "title": "Steel Fishing",
+    "image": "assets/images/portfolio/work/logo-design/steel-fishing-logo.webp",
+    "width": 800,
+    "height": 576,
+    "sort": 6
+  },
+  {
+    "cat": "logo-design",
+    "slug": "yellow-hammer-logo",
+    "title": "Yellow Hammer Logging",
+    "image": "assets/images/portfolio/work/logo-design/yellow-hammer-logo.webp",
+    "width": 800,
+    "height": 576,
+    "sort": 7
+  },
+  {
+    "cat": "logo-design",
+    "slug": "saluda-sports-logo",
+    "title": "Saluda Sports Bar & Grill",
+    "image": "assets/images/portfolio/work/logo-design/saluda-sports-logo.webp",
+    "width": 800,
+    "height": 576,
+    "sort": 8
+  },
+  {
+    "cat": "logo-design",
+    "slug": "sheri-holloway-logo",
+    "title": "Sheri Holloway Photography",
+    "image": "assets/images/portfolio/work/logo-design/sheri-holloway-logo.webp",
+    "width": 800,
+    "height": 576,
+    "sort": 9
+  },
+  {
+    "cat": "logo-design",
+    "slug": "ownage-ink-logo",
+    "title": "Ownage Ink",
+    "image": "assets/images/portfolio/work/logo-design/ownage-ink-logo.webp",
+    "width": 800,
+    "height": 576,
+    "sort": 10
+  },
+  {
+    "cat": "logo-design",
+    "slug": "blackbelt-life-logo",
+    "title": "Blackbelt @Life",
+    "image": "assets/images/portfolio/work/logo-design/blackbelt-life-logo.webp",
+    "width": 800,
+    "height": 576,
+    "sort": 11
+  },
+  {
+    "cat": "logo-design",
+    "slug": "latin-quarter-logo",
+    "title": "Latin Quarter Kitchen",
+    "image": "assets/images/portfolio/work/logo-design/latin-quarter-logo.webp",
+    "width": 800,
+    "height": 576,
+    "sort": 12
+  },
+  {
+    "cat": "branding",
+    "slug": "storybooks-school-bag",
+    "title": "Storybooks School — shopping bag",
+    "image": "assets/images/portfolio/work/branding/storybooks-school-bag.webp",
+    "width": 800,
+    "height": 576,
+    "sort": 1
+  },
+  {
+    "cat": "branding",
+    "slug": "nubian-shine-bag",
+    "title": "Nubian Shine — gift bag",
+    "image": "assets/images/portfolio/work/branding/nubian-shine-bag.webp",
+    "width": 800,
+    "height": 576,
+    "sort": 2
+  },
+  {
+    "cat": "branding",
+    "slug": "metta-mosaics-mug",
+    "title": "Mettā Mosaics — mug",
+    "image": "assets/images/portfolio/work/branding/metta-mosaics-mug.webp",
+    "width": 800,
+    "height": 576,
+    "sort": 3
+  },
+  {
+    "cat": "branding",
+    "slug": "overland-stationery",
+    "title": "Outdoor brand — stationery set",
+    "image": "assets/images/portfolio/work/branding/overland-stationery.webp",
+    "width": 800,
+    "height": 576,
+    "sort": 4
+  },
+  {
+    "cat": "branding",
+    "slug": "blue-stationery",
+    "title": "Stationery set",
+    "image": "assets/images/portfolio/work/branding/blue-stationery.webp",
+    "width": 800,
+    "height": 576,
+    "sort": 5
+  },
+  {
+    "cat": "branding",
+    "slug": "panchos-business-cards",
+    "title": "Pancho's — business cards",
+    "image": "assets/images/portfolio/work/branding/panchos-business-cards.webp",
+    "width": 800,
+    "height": 576,
+    "sort": 6
+  },
+  {
+    "cat": "branding",
+    "slug": "latin-quarter-stationery",
+    "title": "Latin Quarter Kitchen — stationery",
+    "image": "assets/images/portfolio/work/branding/latin-quarter-stationery.webp",
+    "width": 800,
+    "height": 576,
+    "sort": 7
+  },
+  {
+    "cat": "branding",
+    "slug": "over-under-stationery",
+    "title": "Over Under — stationery",
+    "image": "assets/images/portfolio/work/branding/over-under-stationery.webp",
+    "width": 800,
+    "height": 576,
+    "sort": 8
+  },
+  {
+    "cat": "branding",
+    "slug": "latin-quarter-sign",
+    "title": "Latin Quarter Kitchen — A-frame sign",
+    "image": "assets/images/portfolio/work/branding/latin-quarter-sign.webp",
+    "width": 800,
+    "height": 1120,
+    "sort": 9
+  },
+  {
+    "cat": "branding",
+    "slug": "maria-bella-bottle",
+    "title": "Maria Bella — dropper bottle",
+    "image": "assets/images/portfolio/work/branding/maria-bella-bottle.webp",
+    "width": 800,
+    "height": 1120,
+    "sort": 10
+  },
+  {
+    "cat": "branding",
+    "slug": "really-by-relle-bag",
+    "title": "Really by Relle — shopping bag",
+    "image": "assets/images/portfolio/work/branding/really-by-relle-bag.webp",
+    "width": 800,
+    "height": 1120,
+    "sort": 11
+  },
+  {
+    "cat": "branding",
+    "slug": "southeastern-kit",
+    "title": "Southeastern — team kit",
+    "image": "assets/images/portfolio/work/branding/southeastern-kit.webp",
+    "width": 800,
+    "height": 1120,
+    "sort": 12
+  },
+  {
+    "cat": "website-design",
+    "slug": "first-premier-website",
+    "title": "First Premier Audio Visual",
+    "image": "assets/images/portfolio/work/website-design/first-premier-website.webp",
+    "width": 800,
+    "height": 576,
+    "sort": 1,
+    "full": "assets/images/portfolio/work/website-design/first-premier-website-full.webp"
+  },
+  {
+    "cat": "website-design",
+    "slug": "offroad-store-website",
+    "title": "Off-road accessories store",
+    "image": "assets/images/portfolio/work/website-design/offroad-store-website.webp",
+    "width": 800,
+    "height": 576,
+    "sort": 2,
+    "full": "assets/images/portfolio/work/website-design/offroad-store-website-full.webp"
+  },
+  {
+    "cat": "website-design",
+    "slug": "beaux-website",
+    "title": "Beaux — lashes & beauty",
+    "image": "assets/images/portfolio/work/website-design/beaux-website.webp",
+    "width": 800,
+    "height": 576,
+    "sort": 3,
+    "full": "assets/images/portfolio/work/website-design/beaux-website-full.webp"
+  },
+  {
+    "cat": "website-design",
+    "slug": "law-firm-website",
+    "title": "Law firm website",
+    "image": "assets/images/portfolio/work/website-design/law-firm-website.webp",
+    "width": 800,
+    "height": 576,
+    "sort": 4,
+    "full": "assets/images/portfolio/work/website-design/law-firm-website-full.webp"
+  },
+  {
+    "cat": "website-design",
+    "slug": "sneaker-store-website",
+    "title": "Sneaker store",
+    "image": "assets/images/portfolio/work/website-design/sneaker-store-website.webp",
+    "width": 800,
+    "height": 576,
+    "sort": 5,
+    "full": "assets/images/portfolio/work/website-design/sneaker-store-website-full.webp"
+  },
+  {
+    "cat": "website-design",
+    "slug": "food-blog-website",
+    "title": "Food blog",
+    "image": "assets/images/portfolio/work/website-design/food-blog-website.webp",
+    "width": 800,
+    "height": 576,
+    "sort": 6,
+    "full": "assets/images/portfolio/work/website-design/food-blog-website-full.webp"
+  },
+  {
+    "cat": "website-design",
+    "slug": "island-resort-website",
+    "title": "Island holiday resort",
+    "image": "assets/images/portfolio/work/website-design/island-resort-website.webp",
+    "width": 800,
+    "height": 576,
+    "sort": 7,
+    "full": "assets/images/portfolio/work/website-design/island-resort-website-full.webp"
+  },
+  {
+    "cat": "website-design",
+    "slug": "final-touch-website",
+    "title": "Final Touch Events",
+    "image": "assets/images/portfolio/work/website-design/final-touch-website.webp",
+    "width": 800,
+    "height": 576,
+    "sort": 8,
+    "full": "assets/images/portfolio/work/website-design/final-touch-website-full.webp"
+  },
+  {
+    "cat": "website-design",
+    "slug": "dirty-jerzey-website",
+    "title": "Dirty Jerzey Offroad",
+    "image": "assets/images/portfolio/work/website-design/dirty-jerzey-website.webp",
+    "width": 800,
+    "height": 576,
+    "sort": 9,
+    "full": "assets/images/portfolio/work/website-design/dirty-jerzey-website-full.webp"
+  },
+  {
+    "cat": "website-design",
+    "slug": "nursing-tv-website",
+    "title": "Nursing TV",
+    "image": "assets/images/portfolio/work/website-design/nursing-tv-website.webp",
+    "width": 800,
+    "height": 576,
+    "sort": 10,
+    "full": "assets/images/portfolio/work/website-design/nursing-tv-website-full.webp"
+  },
+  {
+    "cat": "website-design",
+    "slug": "organizing-website",
+    "title": "Kitchen & pantry organizing",
+    "image": "assets/images/portfolio/work/website-design/organizing-website.webp",
+    "width": 800,
+    "height": 576,
+    "sort": 11,
+    "full": "assets/images/portfolio/work/website-design/organizing-website-full.webp"
+  },
+  {
+    "cat": "website-design",
+    "slug": "top-dog-website",
+    "title": "Top Dog Restorations",
+    "image": "assets/images/portfolio/work/website-design/top-dog-website.webp",
+    "width": 800,
+    "height": 576,
+    "sort": 12,
+    "full": "assets/images/portfolio/work/website-design/top-dog-website-full.webp"
+  }
+]

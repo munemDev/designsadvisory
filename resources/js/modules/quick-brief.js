@@ -1,3 +1,27 @@
+// 3-minute countdown shown in the top bar. Kept in sessionStorage so a reload
+// (e.g. after a validation error) carries on instead of restarting. It never blocks submitting.
+function startTimer(root) {
+    const out = root.querySelector('[data-qb-timer]');
+    if (!out) return;
+    const LIMIT = 180;
+    const KEY = 'qb-timer-start';
+    let start = parseInt(sessionStorage.getItem(KEY), 10);
+    if (!start || (Date.now() - start) / 1000 > LIMIT + 600) {
+        start = Date.now();
+        sessionStorage.setItem(KEY, String(start));
+    }
+    const pill = out.closest('.qb__timer');
+    const tick = () => {
+        const left = Math.max(0, LIMIT - Math.floor((Date.now() - start) / 1000));
+        out.textContent = `${String(Math.floor(left / 60)).padStart(2, '0')}:${String(left % 60).padStart(2, '0')}`;
+        pill.classList.toggle('is-low', left <= 30);
+        pill.setAttribute('aria-label', `Time left: ${Math.floor(left / 60)} minutes ${left % 60} seconds`);
+        if (left === 0) clearInterval(id);
+    };
+    const id = setInterval(tick, 1000);
+    tick();
+}
+
 // Quick brief wizard: one question per screen, arrows / Enter to move, submit on the last step.
 // Without JS every step is shown as one plain form.
 export function initQuickBrief() {
@@ -61,4 +85,5 @@ export function initQuickBrief() {
     });
 
     show(i, !root.querySelector('.qb__error'));
+    startTimer(root);
 }

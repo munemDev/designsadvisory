@@ -12,7 +12,10 @@
 <div class="qb" data-qb data-start="{{ $start }}">
     <header class="qb__top">
         <div class="qb__brand">@include('partials.brand-mark')</div>
-        <div class="qb__count" aria-live="polite"><span data-qb-count>Step {{ $start }} of 6</span></div>
+        <div class="qb__count">
+            <span class="qb__timer" role="timer" aria-label="Time left: 3 minutes"><x-icon name="clock" /> <b data-qb-timer>03:00</b></span>
+            <span class="visually-hidden" aria-live="polite" data-qb-count>Step {{ $start }} of 6</span>
+        </div>
     </header>
     <div class="qb__bar" aria-hidden="true"><span data-qb-bar style="width: {{ round($start / 6 * 100) }}%"></span></div>
 

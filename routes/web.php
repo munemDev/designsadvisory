@@ -70,9 +70,10 @@ Route::prefix('logo-maker')->name('logo-maker.')->middleware('throttle:maker')->
 });
 
 // ---------------------------------------------------------------- Custom design brief
-Route::get('/start-your-logo', [QuickBriefController::class, 'show'])->name('quick-brief');
-Route::post('/start-your-logo', [QuickBriefController::class, 'store'])->middleware('throttle:forms')->name('quick-brief.store');
-Route::get('/start-your-logo/{brief:uuid}/thank-you', [QuickBriefController::class, 'thanks'])->name('quick-brief.thanks');
+Route::get('/brief', [QuickBriefController::class, 'show'])->name('quick-brief');
+Route::post('/brief/send', [QuickBriefController::class, 'store'])->middleware('throttle:forms')->name('quick-brief.store');
+Route::get('/brief/thank-you/{brief:uuid}', [QuickBriefController::class, 'thanks'])->name('quick-brief.thanks');
+Route::permanentRedirect('/start-your-logo', '/brief');
 Route::get('/custom-logo-design', [BriefController::class, 'landing'])->name('brief.landing');
 Route::prefix('brief')->name('brief.')->group(function () {
     Route::post('/', [BriefController::class, 'create'])->middleware('throttle:forms')->name('create');

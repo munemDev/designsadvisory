@@ -6,9 +6,11 @@
         radial-gradient(60rem 30rem at 85% -10%, rgba(0, 200, 150, .14), transparent 60%),
         radial-gradient(40rem 24rem at -10% 110%, rgba(0, 200, 150, .10), transparent 60%); }
 .qb__top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.1rem clamp(1rem, 4vw, 3rem); }
-.qb__count span { display: inline-flex; align-items: center; gap: .5rem; padding: .45rem .95rem; border-radius: 999px; background: #fff;
+.qb__count .qb__timer { display: inline-flex; align-items: center; gap: .5rem; padding: .45rem .95rem; border-radius: 999px; background: #fff;
     border: 1px solid var(--line); box-shadow: 0 8px 20px -14px rgba(16, 24, 32, .45); font-size: .82rem; font-weight: 700; color: var(--ink); }
-.qb__count span::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--primary); box-shadow: 0 0 0 4px rgba(0, 200, 150, .18); }
+.qb__timer svg { width: 16px; height: 16px; color: var(--primary); }
+.qb__timer b { font-variant-numeric: tabular-nums; font-weight: 800; letter-spacing: .02em; }
+.qb__timer.is-low svg, .qb__timer.is-low b { color: var(--danger); }
 .qb__bar { height: 4px; background: rgba(16, 24, 32, .06); }
 .qb__bar span { display: block; height: 100%; background: var(--primary); border-radius: 0 4px 4px 0; transition: width .45s cubic-bezier(.2, .8, .2, 1); }
 

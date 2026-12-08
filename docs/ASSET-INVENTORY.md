@@ -91,3 +91,6 @@ Hero video (current, replaces sketch-loop): `public/assets/images/site/hero/stor
 
 ### Services bento (home)
 `public/assets/images/site/svc/{logo-design,branding,website-design,business-stationery}.webp`: Higgsfield gpt_image_2_6 re-renders (about 20% changed) of the team's own portfolio pieces (Alpha Elite, Maria Bella, Final Touch Events, Austin Quarter Kitchen). Job IDs: dc7847e4-8d6c-4e44-b99f-0e973fdcc668, 33498985-aa7a-49bf-8d28-10b7ef9ea793, dfd65d4a-a824-42db-96d7-dfa4edb78bfd, b0bcc724-8793-4c55-81fc-223e9f3da387. Presentation mockups, not photos of installed work.
+
+### Entry cards (home)
+`public/assets/images/site/entry/{logo-types,designers,logo-maker}.webp`: Higgsfield gpt_image_2_6, generated in the site palette (emerald #00C896, mint, dark ink). Jobs 686986d1-6dd9-41ec-8222-4db6f5a67753, 1a5f0803-9861-4fa0-a87d-86c51809701c, 3afa5224-8c4d-4be5-96bd-fc6c6abdb433. All logos and names shown (e.g. "Nexora", "Emerald Peak Consulting") are invented examples, not clients.

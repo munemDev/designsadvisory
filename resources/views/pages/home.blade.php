@@ -48,12 +48,12 @@
     <div class="container-site">
         <div class="entry-grid" data-stagger>
             @foreach ([
-                ['logo-design/visionary-house-logo', 'Logo types', 'Choose the right logo type', 'Wordmark, lettermark, emblem or abstract? See which style suits your business.', 'Discover logo types', route('logo-types')],
-                ['branding/over-under-stationery', 'For designers', 'Are you a designer?', 'Join our team and work on real client briefs across dozens of industries.', 'Apply to join', route('designers.index')],
-                ['logo-design/sheri-holloway-logo', 'Online logo maker', 'Design a logo in minutes', 'Editable concepts built around your business name — not stock thumbnails.', 'Open the logo maker', route('logo-maker.start')],
+                ['entry/logo-types', 'Logo types', 'Choose the right logo type', 'Wordmark, lettermark, emblem or abstract? See which style suits your business.', 'Discover logo types', route('logo-types')],
+                ['entry/designers', 'For designers', 'Are you a designer?', 'Join our team and work on real client briefs across dozens of industries.', 'Apply to join', route('designers.index')],
+                ['entry/logo-maker', 'Online logo maker', 'Design a logo in minutes', 'Editable concepts built around your business name — not stock thumbnails.', 'Open the logo maker', route('logo-maker.start')],
             ] as [$src, $label, $title, $text, $cta, $href])
                 <a class="entry" href="{{ $href }}">
-                    <span class="entry__media"><img src="{{ $pf($src) }}" alt="" loading="lazy" width="800" height="600"></span>
+                    <span class="entry__media"><img src="{{ $img($src.'.webp') }}" alt="" loading="lazy" width="1200" height="800"></span>
                     <span class="entry__body">
                         <span class="entry__label">{{ $label }}</span>
                         <span class="entry__title">{{ $title }}</span>

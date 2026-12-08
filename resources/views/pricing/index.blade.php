@@ -3,9 +3,9 @@
 <section class="page-hero pb-3">
     <div class="container-wide text-lg-center">
         @include('partials.breadcrumbs')
-        <p class="eyebrow">Pricing</p>
-        <h1 class="mx-lg-auto">Simple packages. Clear deliverables.</h1>
-        <p class="lead mx-lg-auto">Every package lists what's included, how many revisions you get and how quickly we deliver. Prices are confirmed on our server at checkout.</p>
+        <p class="eyebrow">Digital services</p>
+        <h1 class="mx-lg-auto price-hero__title">Package Pricing <span>Logo, Branding &amp; Website</span></h1>
+        <p class="lead mx-lg-auto">Tier names, bundle prices and feature lists match our published rate card. Pick a package and request a quote.</p>
     </div>
 </section>
 <section class="section pt-0 price-section">

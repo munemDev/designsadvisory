@@ -21,14 +21,14 @@
                     <span class="line"><span>Your brand starts with</span></span>
                     <span class="line"><span>a <em>remarkable</em> logo.</span></span>
                 </h1>
-                <p class="hero__lead">Type your business name and see editable logo concepts in seconds.</p>
-                <form class="hero__form hz__form" method="GET" action="{{ route('logo-maker.start') }}" role="search" aria-label="Start designing your logo">
+                <p class="hero__lead">Type your business name, answer a few quick questions and our designers get started.</p>
+                <form class="hero__form hz__form" method="GET" action="{{ route('quick-brief') }}" aria-label="Start your logo brief">
                     <label for="hero-name" class="visually-hidden">Business name</label>
                     <span class="hz__field"><x-icon name="pen" /><input id="hero-name" name="name" type="text" maxlength="60" placeholder="Enter your business name" autocomplete="organization" required></span>
                     <button class="hz__go" type="submit">Design</button>
                 </form>
                 <div class="hero__alt hz__alt">
-                    <a href="{{ route('brief.landing') }}">Prefer a designer? <strong>Get a custom design</strong> <x-icon name="arrow-right" /></a>
+                    <a href="{{ route('logo-maker.start') }}">Prefer to do it yourself? <strong>Try the logo maker</strong> <x-icon name="arrow-right" /></a>
                 </div>
             </div>
         </div>

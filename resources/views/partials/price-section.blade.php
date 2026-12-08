@@ -10,8 +10,9 @@
 <div class="tab-content">
     @foreach ($categories as $i => $cat)
         <div class="tab-pane fade @if($i === 0) show active @endif" id="{{ $cat->slug }}" role="tabpanel" aria-labelledby="tab-{{ $cat->slug }}" tabindex="0">
+            @if ($cat->description)<h2 class="price-pane__title">{{ $cat->description }}</h2>@endif
             @if ($cat->tagline)<p class="text-center text-muted mb-4">{{ $cat->tagline }}</p>@endif
-            <div class="price-grid">
+            <div class="price-grid @if($cat->activePackages->count() === 1) price-grid--single @endif">
                 @foreach ($cat->activePackages as $p)
                     <x-package-card :package="$p" :query="$query ?? []" />
                 @endforeach

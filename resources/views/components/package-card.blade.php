@@ -4,7 +4,8 @@
     $visible = $features->take($limit);
     $hidden = $features->slice($limit);
     $featured = $package->is_featured;
-    $isBundle = $package->category?->kind === 'bundle';
+    $isBundle = $package->category?->kind === 'bundle' && ! ($package->meta['list_features'] ?? false);
+    $guarantees = $package->meta['guarantees'] ?? [];
     $quote = $package->meta['quote_required'] ?? false;
     $listId = 'pf-'.$package->id.'-'.\Illuminate\Support\Str::random(4);
 @endphp
@@ -17,7 +18,9 @@
         @if ($package->price_is_starting)<small>Starting from</small>@endif
         <strong>{{ $package->price() }}</strong>
         @if ($package->compareAt())<s aria-label="Was {{ $package->compareAt() }}">{{ $package->compareAt() }}</s>@endif
+        @if ($package->tagline)<small class="price-card__sub">{{ $package->tagline }}</small>@endif
     </div>
+    @if (! empty($package->meta['tagline']))<p class="price-card__tagline">{{ $package->meta['tagline'] }}</p>@endif
     @if ($package->delivery_time || $package->revisions)
         <div class="price-card__meta">
             @if ($package->delivery_time)<span><x-icon name="clock" /> {{ $package->delivery_time }}</span>@endif
@@ -52,12 +55,15 @@
             <button type="button" class="price-card__toggle" data-features-toggle aria-expanded="false" aria-controls="{{ $listId }}" data-more="+ {{ $hidden->count() }} more features">+ {{ $hidden->count() }} more features</button>
         @endif
     @endif
+    @if ($guarantees)
+        <ul class="price-card__guarantees">@foreach ($guarantees as $g)<li><x-icon name="shield" /> {{ $g }}</li>@endforeach</ul>
+    @endif
     <div class="price-card__actions">
         @if ($quote)
             <button type="button" class="btn {{ $featured ? 'btn-primary' : 'btn-ink' }}" data-bs-toggle="modal" data-bs-target="#leadModal" data-lead-type="quote" data-package="{{ $package->slug }}" data-service="website-design" data-title="Request a quote — {{ $package->name }}">Request a quote</button>
             <a class="btn btn-sm btn-link fw-bold" href="{{ route('checkout.show', $package) }}">Order at starting price</a>
         @else
-            <a class="btn {{ $featured ? 'btn-primary' : 'btn-ink' }}" href="{{ route('checkout.show', ['package' => $package] + $query) }}" data-package="{{ $package->slug }}">Order now <x-icon name="arrow-right" class="icon-arrow" /></a>
+            <a class="btn {{ $featured ? 'btn-primary' : 'btn-ink' }}" href="{{ route('checkout.show', ['package' => $package] + $query) }}" data-package="{{ $package->slug }}">Start now <x-icon name="arrow-right" class="icon-arrow" /></a>
             @unless ($compact)
                 <button type="button" class="btn btn-sm btn-link fw-bold {{ $featured ? 'text-white' : '' }}" data-bs-toggle="modal" data-bs-target="#leadModal" data-lead-type="package" data-package="{{ $package->slug }}" data-title="Ask about {{ $package->category?->name }} — {{ $package->name }}">Ask a question</button>
             @endunless

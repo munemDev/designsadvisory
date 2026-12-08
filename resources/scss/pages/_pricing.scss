@@ -32,3 +32,14 @@
 @include media-breakpoint-up(lg) { .promo-card { grid-template-columns: .8fr 1.2fr; } }
 .promo-card .price-card__features { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); color: rgba(255,255,255,.85); }
 .price-section { scroll-margin-top: calc(var(--header-h) + 80px); }
+
+// ---- Rate card v2
+.price-hero__title span { display: block; color: var(--primary); }
+.price-pane__title { text-align: center; font-size: clamp(1.7rem, 1.2rem + 1.6vw, 2.6rem); margin: 0 0 .5rem; }
+.price-grid--single { grid-template-columns: minmax(0, 520px); justify-content: center; }
+.price-card__sub { display: block; font-size: .82rem; color: var(--muted); font-weight: 600; margin-top: .15rem; }
+.price-card--featured .price-card__sub { color: rgba(255,255,255,.75); }
+.price-card__tagline { font-size: .78rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--secondary); margin: 0 0 .75rem; }
+.price-card__guarantees { list-style: none; padding: .75rem 0 0; margin: .5rem 0 0; border-top: 1px dashed var(--line); display: grid; gap: .35rem; font-size: .85rem; font-weight: 600; }
+.price-card__guarantees li { display: flex; gap: .45rem; align-items: center; }
+.price-card__guarantees svg { width: 16px; height: 16px; color: var(--primary); flex: none; }

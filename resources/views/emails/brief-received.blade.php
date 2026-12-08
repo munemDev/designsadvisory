@@ -1,5 +1,5 @@
 <x-mail::message>
-# Thanks, {{ $brief->contact_name }}
+# Thanks{{ $brief->contact_name ? ', '.$brief->contact_name : '' }}!
 
 Your logo brief{{ $brief->business_name ? ' for **'.$brief->business_name.'**' : '' }} has reached our design team.
 

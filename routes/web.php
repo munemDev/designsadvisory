@@ -15,6 +15,7 @@ use App\Http\Controllers\Frontend\PageController;
 use App\Http\Controllers\Frontend\PaymentController;
 use App\Http\Controllers\Frontend\PortfolioController;
 use App\Http\Controllers\Frontend\PricingController;
+use App\Http\Controllers\Frontend\QuickBriefController;
 use App\Http\Controllers\Frontend\ServiceController;
 use App\Http\Controllers\Frontend\SitemapController;
 use Illuminate\Support\Facades\Route;
@@ -69,6 +70,9 @@ Route::prefix('logo-maker')->name('logo-maker.')->middleware('throttle:maker')->
 });
 
 // ---------------------------------------------------------------- Custom design brief
+Route::get('/start-your-logo', [QuickBriefController::class, 'show'])->name('quick-brief');
+Route::post('/start-your-logo', [QuickBriefController::class, 'store'])->middleware('throttle:forms')->name('quick-brief.store');
+Route::get('/start-your-logo/{brief:uuid}/thank-you', [QuickBriefController::class, 'thanks'])->name('quick-brief.thanks');
 Route::get('/custom-logo-design', [BriefController::class, 'landing'])->name('brief.landing');
 Route::prefix('brief')->name('brief.')->group(function () {
     Route::post('/', [BriefController::class, 'create'])->middleware('throttle:forms')->name('create');

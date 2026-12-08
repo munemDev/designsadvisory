@@ -115,3 +115,7 @@ Replaces the minimal entry images. Higgsfield gpt_image_2_6, styled after a user
 | `public/assets/images/site/entry/logo-types.webp` | `d28f1af9-a528-4757-806d-a5bd5a53b3dc` |
 | `public/assets/images/site/entry/designers.webp` | `d46e13b7-d103-4065-b30c-b90bcf3ea5a0` |
 | `public/assets/images/site/entry/logo-maker.webp` | `0b65f55e-3aee-4146-ac88-3f69f9ae6f49` |
+
+## Contact section image (2026-12-08)
+
+`public/assets/images/site/help/contact-desk.webp` comes from Higgsfield gpt_image_2_6, job `3fe4849f-4bfb-4150-b2ee-fd525c39274b`. It uses the same sketchbook style and site colours as the entry cards, and replaces the low-res Top Dog portfolio photo.

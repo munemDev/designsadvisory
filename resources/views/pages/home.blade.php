@@ -315,9 +315,7 @@
     $work = fn (string $cat, string $slug) => asset("assets/images/portfolio/work/{$cat}/{$slug}.webp");
     $bento = [
         ['logo-design', 'svc-card--hero', $img('svc/logo-design.webp'), null],
-        ['branding', 'svc-card--tall', $img('svc/branding.webp'), null],
-        ['online-logo-maker', 'svc-card--maker', null, 'maker'],
-        ['logo-animation', 'svc-card--icon', null, 'icon'],
+        ['branding', 'svc-card--tall svc-card--big', $img('svc/branding.webp'), null],
         ['website-design', 'svc-card--wide svc-card--site', $img('svc/website-design.webp'), null],
         ['business-stationery', '', $img('svc/business-stationery.webp'), null],
         ['social-media-design', 'svc-card--icon svc-card--ink', null, 'icon'],
@@ -378,7 +376,7 @@
                 <li><span><x-icon name="clock" /></span><div><small>Hours</small>{{ $brand['hours'] }}</div></li>
                 <li><span><x-icon name="chat" /></span><div><small>Support</small><a href="{{ route('faqs') }}">Browse the FAQs</a></div></li>
             </ul>
-            <figure class="help-x__media d-none d-lg-block"><img src="{{ $pf('website-design/top-dog-website') }}" alt="" loading="lazy" width="1200" height="1200"></figure>
+            <figure class="help-x__media d-none d-lg-block"><img src="{{ $img('help/contact-desk.webp') }}" alt="" loading="lazy" width="1600" height="1000"></figure>
         </div>
         <div class="help-x__form form-card reveal">
             <h3 class="h4 mb-1">Send us a message</h3>

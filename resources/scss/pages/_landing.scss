@@ -476,3 +476,4 @@
 .rv__dots i { width: 8px; height: 8px; border-radius: 999px; background: #D0D5DD; transition: width .3s var(--ease-out), background-color .3s; }
 .rv__dots i.on { width: 26px; background: var(--primary); }
 .rv__top .badge-sample { position: static; margin-left: auto; }
+@include media-breakpoint-up(lg) { .svc-card--big { grid-column: span 2; } }

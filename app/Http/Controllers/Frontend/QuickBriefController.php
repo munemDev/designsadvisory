@@ -35,12 +35,16 @@ class QuickBriefController extends Controller
         'Nonprofit', 'Real Estate', 'Retail', 'Sports & Fitness', 'Technology', 'Travel', 'Other',
     ];
 
+    /** Answer to the homepage banner popup: a brand-new business, or one that already trades. */
+    public const STAGES = ['new' => 'New business', 'existing' => 'Existing business'];
+
     public function show(Request $request): View
     {
         Seo::set(['title' => 'Project brief', 'description' => 'Answer six quick questions and our designers will start on your logo.', 'noindex' => true]);
 
         return view('brief.quick', [
             'name' => mb_substr(trim((string) $request->query('name', '')), 0, 60),
+            'stage' => array_key_exists((string) $request->query('stage'), self::STAGES) ? (string) $request->query('stage') : '',
             'industries' => self::INDUSTRIES,
             'countries' => Countries::withDialCodes(),
         ]);
@@ -56,6 +60,7 @@ class QuickBriefController extends Controller
             'email' => ['required', 'email:rfc', 'max:190'],
             'country' => ['nullable', Rule::in(array_keys(Countries::LIST))],
             'phone' => ['nullable', 'string', 'max:32'],
+            'stage' => ['nullable', Rule::in(array_keys(self::STAGES))],
             'website' => ['prohibited'], // honeypot
         ], [
             'company.required' => 'Please enter your company or business name.',
@@ -76,6 +81,7 @@ class QuickBriefController extends Controller
 
             $answers = [
                 ['business', 'business_name', $data['company']],
+                ['business', 'stage', isset($data['stage']) ? self::STAGES[$data['stage']] : null],
                 ['business', 'slogan', $data['slogan'] ?? null],
                 ['business', 'industry', $data['industry'] ?? null],
                 ['business', 'keywords', $data['keywords'] ?? null],
@@ -94,7 +100,7 @@ class QuickBriefController extends Controller
         });
 
         StaffAlert::send('New quick brief for '.$brief->business_name, [
-            'Business: '.$brief->business_name,
+            'Business: '.$brief->business_name.(isset($data['stage']) ? ' ('.self::STAGES[$data['stage']].')' : ''),
             'Slogan: '.($data['slogan'] ?? '—').' · Industry: '.($data['industry'] ?? '—'),
             'Five words: '.($data['keywords'] ?? '—'),
             'Email: '.$brief->contact_email.' · Phone: '.($brief->contact_phone ?: '—'),
@@ -111,7 +117,7 @@ class QuickBriefController extends Controller
     public function thanks(Brief $brief): View
     {
         $this->authorize('view', $brief);
-        Seo::set(['title' => 'Thank you', 'noindex' => true]);
+        Seo::set(['title' => 'Thank you', 'description' => 'Your logo brief has been received. Choose how you would like to continue.', 'noindex' => true]);
 
         return view('brief.quick-thanks', ['brief' => $brief]);
     }

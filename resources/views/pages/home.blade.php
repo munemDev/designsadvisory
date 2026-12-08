@@ -22,11 +22,25 @@
                     <span class="line"><span>a <em>remarkable</em> logo.</span></span>
                 </h1>
                 <p class="hero__lead">Type your business name, answer a few quick questions and our designers get started.</p>
-                <form class="hero__form hz__form" method="GET" action="{{ route('quick-brief') }}" aria-label="Start your logo brief">
+                <form class="hero__form hz__form" method="GET" action="{{ route('quick-brief') }}" aria-label="Start your logo brief" data-hero-brief>
+                    <input type="hidden" name="stage" value="">
                     <label for="hero-name" class="visually-hidden">Business name</label>
                     <span class="hz__field"><x-icon name="pen" /><input id="hero-name" name="name" type="text" maxlength="60" placeholder="Enter your business name" autocomplete="organization" required></span>
                     <button class="hz__go" type="submit">Design</button>
                 </form>
+                <div class="modal fade stage-modal" id="stageModal" tabindex="-1" aria-labelledby="stageModalTitle" aria-hidden="true">
+                    <div class="modal-dialog modal-dialog-centered">
+                        <div class="modal-content">
+                            <button type="button" class="btn-close stage-modal__close" data-bs-dismiss="modal" aria-label="Close"></button>
+                            <p class="eyebrow mb-1">One quick question</p>
+                            <h2 class="stage-modal__title" id="stageModalTitle">Is <span data-stage-name>your business</span> new or already running?</h2>
+                            <div class="stage-modal__opts">
+                                <button type="button" class="stage-opt" data-stage="new"><x-icon name="sparkle" /><b>New business</b><small>Just starting out, no logo yet</small></button>
+                                <button type="button" class="stage-opt" data-stage="existing"><x-icon name="refresh" /><b>Existing business</b><small>Already trading, want a new or refreshed logo</small></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
                 <div class="hero__alt hz__alt">
                     <a href="{{ route('logo-maker.start') }}">Prefer to do it yourself? <strong>Try the logo maker</strong> <x-icon name="arrow-right" /></a>
                 </div>

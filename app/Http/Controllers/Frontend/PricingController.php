@@ -13,7 +13,7 @@ class PricingController extends Controller
 {
     public function index(): View
     {
-        Seo::set(['title' => 'Pricing — Logo, Branding, Website & Animation Packages', 'description' => 'Compare logo design, branding kit, website, animated logo and bundle packages. Prices confirmed at checkout.',
+        Seo::set(['title' => 'Logo, Branding & Website Design Pricing', 'description' => 'Compare logo design, branding kit, website, animated logo and bundle packages. Prices confirmed at checkout.',
             'breadcrumbs' => [['Home', route('home')], ['Pricing']]]);
 
         return view('pricing.index', [

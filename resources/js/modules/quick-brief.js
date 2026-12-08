@@ -45,7 +45,17 @@ export function initQuickBrief() {
         next.hidden = i === total - 1;
         count.textContent = `Step ${i + 1} of ${total}`;
         bar.style.width = `${Math.round(((i + 1) / total) * 100)}%`;
-        if (focus) steps[i].querySelector('input:not([type=hidden]), select')?.focus({ preventScroll: true });
+        if (focus) focusStep(steps[i]);
+    };
+
+    // Every step puts the cursor in its field (the invalid one first), caret after any text.
+    const focusStep = (step) => {
+        const el = step.querySelector('.is-invalid') || step.querySelector('input:not([type=hidden]), select');
+        if (!el) return;
+        requestAnimationFrame(() => {
+            el.focus({ preventScroll: true });
+            if (el.tagName === 'INPUT' && el.type !== 'email' && el.value) el.setSelectionRange(el.value.length, el.value.length);
+        });
     };
 
     // Required fields on the current step must be valid before moving on.
@@ -84,6 +94,6 @@ export function initQuickBrief() {
         form.querySelector('.qb__submit')?.setAttribute('disabled', '');
     });
 
-    show(i, !root.querySelector('.qb__error'));
+    show(i);
     startTimer(root);
 }

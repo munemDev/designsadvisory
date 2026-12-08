@@ -8,6 +8,7 @@ import { initVideoModal } from './modules/video-modal';
 import { initHeroLive } from './modules/hero-live';
 import { initReviews } from './modules/reviews';
 import { initQuickBrief } from './modules/quick-brief';
+import { initHeroBrief } from './modules/hero-brief';
 
 window.bootstrap = { Collapse, Dropdown, Modal, Offcanvas, Tab };
 document.documentElement.classList.remove('no-js');
@@ -22,6 +23,7 @@ initVideoModal();
 initHeroLive(reduced);
 initReviews(reduced);
 initQuickBrief();
+initHeroBrief();
 initReveal(reduced);
 
 // Page-specific modules are code-split and only loaded where needed.

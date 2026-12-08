@@ -21,13 +21,14 @@
 
     <form class="qb__form" method="POST" action="{{ route('quick-brief.store') }}" novalidate data-qb-form>
         @csrf
+        <input type="hidden" name="stage" value="{{ $old('stage', $stage) }}">
         <div class="qb__hp" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
 
         <section class="qb__step" data-step="1" aria-labelledby="qb-t1">
             <p class="qb__kicker">Let's start</p>
             <h1 id="qb-t1" class="qb__title">Enter your company name</h1>
             <label class="visually-hidden" for="qb-company">Company or business name</label>
-            <input class="qb__input @error('company') is-invalid @enderror" id="qb-company" name="company" type="text" maxlength="60" autocomplete="organization" placeholder="Company / business name" value="{{ $old('company', $name) }}" required>
+            <input class="qb__input @error('company') is-invalid @enderror" id="qb-company" name="company" type="text" maxlength="60" autocomplete="organization" placeholder="Company / business name" value="{{ $old('company', $name) }}" required @if($start === 1) autofocus @endif>
             @error('company')<p class="qb__error">{{ $message }}</p>@enderror
         </section>
 
@@ -35,7 +36,7 @@
             <p class="qb__kicker">Optional</p>
             <h2 id="qb-t2" class="qb__title">Enter your slogan</h2>
             <label class="visually-hidden" for="qb-slogan">Slogan</label>
-            <input class="qb__input" id="qb-slogan" name="slogan" type="text" maxlength="80" placeholder="Slogan (optional)" value="{{ $old('slogan') }}">
+            <input class="qb__input" id="qb-slogan" name="slogan" type="text" maxlength="80" placeholder="Slogan (optional)" value="{{ $old('slogan') }}" @if($start === 2) autofocus @endif>
             @error('slogan')<p class="qb__error">{{ $message }}</p>@enderror
         </section>
 

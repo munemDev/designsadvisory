@@ -318,7 +318,7 @@
         ['branding', 'svc-card--tall svc-card--big', $img('svc/branding.webp'), null],
         ['website-design', 'svc-card--wide svc-card--site', $img('svc/website-design.webp'), null],
         ['business-stationery', '', $img('svc/business-stationery.webp'), null],
-        ['social-media-design', 'svc-card--icon svc-card--ink', null, 'icon'],
+        ['social-media-design', '', $img('svc/social-media-design.webp'), null],
     ];
     $shown = collect($bento)->pluck(0);
     $more = $services->reject(fn ($s) => $shown->contains($s->slug));

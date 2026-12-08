@@ -119,3 +119,15 @@ Replaces the minimal entry images. Higgsfield gpt_image_2_6, styled after a user
 ## Contact section image (2026-12-08)
 
 `public/assets/images/site/help/contact-desk.webp` comes from Higgsfield gpt_image_2_6, job `3fe4849f-4bfb-4150-b2ee-fd525c39274b`. It uses the same sketchbook style and site colours as the entry cards, and replaces the low-res Top Dog portfolio photo.
+
+## Services bento v3 — cohesive 3D set (2026-12-08)
+
+Replaces the earlier services bento images. Higgsfield gpt_image_2_6, dark ink with emerald/mint, no real brands.
+
+| File | Job |
+|---|---|
+| `public/assets/images/site/svc/logo-design.webp` | `260a5a2e-4a45-49c3-9bb7-85e1df48b27c` |
+| `public/assets/images/site/svc/branding.webp` | `55859064-2692-4a86-8fc5-2ddb35db6a01` |
+| `public/assets/images/site/svc/website-design.webp` | `65d1b7a5-3918-4e58-a826-1fe63f514c8f` |
+| `public/assets/images/site/svc/business-stationery.webp` | `aabd2798-7e86-449a-a5df-89480a7cd7af` |
+| `public/assets/images/site/svc/social-media-design.webp` | `4139cfed-cfc5-4c11-92bc-28252033bebc` |

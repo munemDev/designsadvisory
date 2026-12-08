@@ -80,6 +80,7 @@ final class ResourceRegistry
                     'source' => ['type' => 'text', 'rules' => 'nullable|string|max:30', 'help' => 'e.g. Trustpilot, Google, email'],
                     'source_url' => ['type' => 'text', 'rules' => 'nullable|url|max:255'],
                     'video_url' => ['type' => 'text', 'rules' => 'nullable|required_if:type,video|url|max:255'],
+                    'photo_path' => ['type' => 'image', 'label' => 'Reviewer photo', 'rules' => 'nullable', 'dir' => 'testimonials', 'help' => 'Square photo of the real reviewer, used with their permission.'],
                     'poster_path' => ['type' => 'image', 'label' => 'Video poster', 'rules' => 'nullable', 'dir' => 'testimonials'],
                     'reviewed_at' => ['type' => 'date', 'rules' => 'nullable|date'],
                     'is_verified' => $yes + ['label' => 'Verified customer'],

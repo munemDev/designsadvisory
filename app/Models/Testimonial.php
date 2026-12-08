@@ -9,7 +9,7 @@ class Testimonial extends Model
 {
     protected $fillable = [
         'type', 'author_name', 'author_title', 'company', 'quote', 'rating', 'source', 'source_url', 'video_url',
-        'poster_path', 'is_verified', 'permission_on_file', 'is_placeholder', 'is_published', 'reviewed_at', 'sort_order',
+        'poster_path', 'photo_path', 'is_verified', 'permission_on_file', 'is_placeholder', 'is_published', 'reviewed_at', 'sort_order',
     ];
 
     protected function casts(): array

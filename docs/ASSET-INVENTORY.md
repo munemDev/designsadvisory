@@ -93,4 +93,25 @@ Hero video (current, replaces sketch-loop): `public/assets/images/site/hero/stor
 `public/assets/images/site/svc/{logo-design,branding,website-design,business-stationery}.webp`: Higgsfield gpt_image_2_6 re-renders (about 20% changed) of the team's own portfolio pieces (Alpha Elite, Maria Bella, Final Touch Events, Austin Quarter Kitchen). Job IDs: dc7847e4-8d6c-4e44-b99f-0e973fdcc668, 33498985-aa7a-49bf-8d28-10b7ef9ea793, dfd65d4a-a824-42db-96d7-dfa4edb78bfd, b0bcc724-8793-4c55-81fc-223e9f3da387. Presentation mockups, not photos of installed work.
 
 ### Entry cards (home)
-`public/assets/images/site/entry/{logo-types,designers,logo-maker}.webp`: Higgsfield gpt_image_2_6, generated in the site palette (emerald #00C896, mint, dark ink). Jobs 686986d1-6dd9-41ec-8222-4db6f5a67753, 1a5f0803-9861-4fa0-a87d-86c51809701c, 3afa5224-8c4d-4be5-96bd-fc6c6abdb433. All logos and names shown (e.g. "Nexora", "Emerald Peak Consulting") are invented examples, not clients.
+`public/assets/images/site/entry/{logo-types,designers,logo-maker}.webp`: Higgsfield gpt_image_2_6, generated in the site palette (emerald #00C896, mint, dark ink). Minimal versions, jobs 36b8b139-6570-4117-b7ec-23b870245820, e07cd546-1168-4be6-bf48-55d47f701d12, fd545d30-254a-4f45-a3f1-099b15a79797. Abstract shapes only; no text and no real brands.
+
+## Logo maker showcase mockups (2026-12-08)
+
+| File | Source | Notes |
+|---|---|---|
+| `public/assets/images/site/maker/cards.webp` | Higgsfield gpt_image_2_6, job `e7d1a2d9-284e-435b-a63d-8e10e0fc2de4` | AI-generated business-card mockup of the fictional demo logo "Atlas Freight". |
+| `public/assets/images/site/maker/sign.webp` | Higgsfield gpt_image_2_6, job `b715176d-3e30-4b8c-a3ed-f0020b0b2d1c` | AI-generated office-sign mockup of the same fictional demo logo. |
+
+## Testimonial reviewer photos
+
+Reviewer photos are uploaded per review in Admin → Testimonials → "Reviewer photo" (`storage/uploads/testimonials`). Use only real reviewers' own photos, with their permission. No stock or AI faces.
+
+## Entry cards v3 — sketchbook style (2026-12-08)
+
+Replaces the minimal entry images. Higgsfield gpt_image_2_6, styled after a user-supplied reference photo, in site colours (#00C896 / #101820 / #EAFBF5). "Verdant" is a fictional placeholder word.
+
+| File | Job |
+|---|---|
+| `public/assets/images/site/entry/logo-types.webp` | `d28f1af9-a528-4757-806d-a5bd5a53b3dc` |
+| `public/assets/images/site/entry/designers.webp` | `d46e13b7-d103-4065-b30c-b90bcf3ea5a0` |
+| `public/assets/images/site/entry/logo-maker.webp` | `0b65f55e-3aee-4146-ac88-3f69f9ae6f49` |

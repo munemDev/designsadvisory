@@ -45,8 +45,6 @@
             @endif
             @auth
                 <a class="header-login d-none d-xl-inline-flex" href="{{ route('account.dashboard') }}">My account</a>
-            @else
-                <a class="header-login d-none d-xl-inline-flex" href="{{ route('login') }}">Log in</a>
             @endauth
             <a class="header-cta d-none d-sm-inline-flex" href="{{ route('logo-maker.start') }}">Start designing <x-icon name="arrow-right" /></a>
             <button class="nav-toggle d-xl-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileNav" aria-controls="mobileNav" aria-label="Open menu"><x-icon name="menu" /></button>

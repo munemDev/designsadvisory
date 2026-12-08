@@ -83,9 +83,12 @@ class DemoContentSeeder extends Seeder
             ['Placeholder Reviewer', 'Sample text', 'This is placeholder review text that shows how a verified customer review will look in this layout. Replace it in Admin → Testimonials.'],
             ['Placeholder Reviewer', 'Sample text', 'Placeholder testimonial — the review section only displays verified reviews with permission on file in production.'],
             ['Placeholder Reviewer', 'Sample text', 'Placeholder copy demonstrating a longer review. Real reviews must be verified and approved before they are published on the live site.'],
+            ['Placeholder Reviewer', 'Sample text', 'Placeholder text. Add the reviewer photo in Admin → Testimonials and it appears here in place of the initial.'],
+            ['Placeholder Reviewer', 'Sample text', 'Placeholder review used to preview the slider. It is hidden automatically in production.'],
+            ['Placeholder Reviewer', 'Sample text', 'Placeholder copy. Star ratings come from the rating field of each genuine review.'],
         ] as $i => [$author, $title, $quote]) {
             Testimonial::create([
-                'type' => 'text', 'author_name' => $author, 'author_title' => $title, 'quote' => $quote, 'source' => 'placeholder',
+                'type' => 'text', 'author_name' => $author, 'author_title' => $title, 'quote' => $quote, 'rating' => 5, 'source' => 'placeholder',
                 'is_placeholder' => true, 'is_published' => true, 'is_verified' => false, 'sort_order' => $i,
             ]);
         }

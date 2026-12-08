@@ -176,8 +176,8 @@
                     <div class="ui-mock__canvas">{!! $showcase->logo('hero-b', 1) !!}</div>
                 </div>
             </div>
-            <figure class="maker-x__float maker-x__float--1">{!! $showcase->scene('business-card', 'hero-b', 1) !!}</figure>
-            <figure class="maker-x__float maker-x__float--2">{!! $showcase->scene('signage', 'hero-b', 1) !!}</figure>
+            <figure class="maker-x__float maker-x__float--1"><img src="{{ $img('maker/cards.webp') }}" alt="" loading="lazy" width="900" height="675"></figure>
+            <figure class="maker-x__float maker-x__float--2"><img src="{{ $img('maker/sign.webp') }}" alt="" loading="lazy" width="900" height="675"></figure>
         </div>
         <div class="maker-x__copy reveal">
             <p class="kicker">Logo maker &amp; custom design</p>
@@ -276,20 +276,34 @@
             <div><p class="kicker">Testimonials</p><h2 id="reviews-title" class="sx__title">What clients say.</h2></div>
             <a class="btn btn-outline-ink" href="{{ route('reviews') }}">Read all reviews <x-icon name="arrow-right" class="icon-arrow" /></a>
         </div>
-        <div class="quote-x" data-stagger>
-            @foreach ($reviews->take(3) as $r)
-                <figure class="quote-x__card">
-                    @if ($r->is_placeholder)<span class="badge-sample">Placeholder</span>@endif
-                    @if ($r->rating)
-                        <div class="stars" role="img" aria-label="{{ $r->rating }} out of 5 stars">@for ($i = 1; $i <= 5; $i++)<x-icon name="star" class="{{ $i <= $r->rating ? '' : 'opacity-25' }}" />@endfor</div>
-                    @endif
-                    <blockquote>“{{ $r->quote }}”</blockquote>
-                    <figcaption>
-                        <span class="quote-x__avatar" aria-hidden="true">{{ mb_substr($r->author_name, 0, 1) }}</span>
-                        <span><strong>{{ $r->author_name }}</strong>{{ collect([$r->author_title, $r->company])->filter()->implode(', ') }}</span>
-                    </figcaption>
-                </figure>
-            @endforeach
+        <div class="rv" data-rv>
+            <div class="rv__track" data-rv-track tabindex="0" aria-label="Client reviews">
+                @foreach ($reviews as $r)
+                    <figure class="rv__card">
+                        <div class="rv__top">
+                            @if ($r->rating)
+                                <div class="rv__stars" role="img" aria-label="{{ $r->rating }} out of 5 stars">@for ($i = 1; $i <= 5; $i++)<svg viewBox="0 0 20 20" class="{{ $i <= $r->rating ? 'on' : '' }}" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg>@endfor</div>
+                            @endif
+                            @if ($r->is_placeholder)<span class="badge-sample">Placeholder</span>@endif
+                        </div>
+                        <svg class="rv__mark" viewBox="0 0 32 24" aria-hidden="true"><path d="M0 24V14C0 6 4 1.3 12 0l1.4 3.2C9 4.6 7 7.2 6.8 10.6H12V24H0zm18 0V14C18 6 22 1.3 30 0l1.4 3.2C27 4.6 25 7.2 24.8 10.6H30V24H18z"/></svg>
+                        <blockquote>{{ $r->quote }}</blockquote>
+                        <figcaption>
+                            @if ($r->photo_path)
+                                <img class="rv__avatar" src="{{ asset($r->photo_path) }}" alt="" width="52" height="52" loading="lazy">
+                            @else
+                                <span class="rv__avatar rv__avatar--initial" aria-hidden="true">{{ mb_substr($r->author_name, 0, 1) }}</span>
+                            @endif
+                            <span><strong>{{ $r->author_name }}</strong><small>{{ collect([$r->author_title, $r->company])->filter()->implode(', ') }}@if($r->source && ! $r->is_placeholder) · via {{ $r->source }}@endif</small></span>
+                        </figcaption>
+                    </figure>
+                @endforeach
+            </div>
+            <div class="rv__nav">
+                <button type="button" class="rv__btn" data-rv-prev aria-label="Previous reviews"><x-icon name="arrow-left" /></button>
+                <div class="rv__dots" data-rv-dots aria-hidden="true"></div>
+                <button type="button" class="rv__btn" data-rv-next aria-label="Next reviews"><x-icon name="arrow-right" /></button>
+            </div>
         </div>
     </div>
 </section>

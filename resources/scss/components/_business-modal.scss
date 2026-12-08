@@ -1,0 +1,7 @@
+// "New or existing business?" welcome popup.
+.business-modal .modal-dialog { max-width: 560px; padding: 0 1rem; margin-inline: auto; }
+.business-modal .modal-content { position: relative; border: 0; border-radius: 28px; padding: clamp(2.25rem, 1.6rem + 2vw, 3rem) clamp(1.5rem, 1rem + 2vw, 2.25rem) clamp(1.75rem, 1.3rem + 1.6vw, 2.5rem); box-shadow: var(--shadow-lg); text-align: center; }
+.business-modal__title { font-family: var(--font-display); font-weight: 800; font-size: clamp(1.4rem, 1.15rem + 1vw, 1.85rem); line-height: 1.25; color: var(--ink); max-width: 20ch; margin: 0 auto clamp(1.5rem, 1.2rem + 1vw, 2rem); }
+.business-modal__actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.business-modal__actions .btn { width: 100%; min-height: 60px; border-radius: 16px; font-size: 1.02rem; }
+@media (max-width: 420px) { .business-modal__actions { grid-template-columns: 1fr; } }

@@ -45,6 +45,9 @@
         @include('partials.footer')
     @endunless
     @include('partials.lead-modal')
+    @unless(View::hasSection('bare') || request()->routeIs('logo-maker.*', 'checkout.*', 'payment.*', 'brief.*', 'quick-brief*', 'account.*', 'designer.*', 'login', 'register', 'password.*', 'verification.*'))
+        @include('partials.business-modal')
+    @endunless
     @include('partials.lightbox')
     @stack('scripts')
     @if(! empty($brand['chat_embed']) && app()->isProduction())

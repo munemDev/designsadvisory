@@ -9,6 +9,7 @@ import { initHeroLive } from './modules/hero-live';
 import { initReviews } from './modules/reviews';
 import { initQuickBrief } from './modules/quick-brief';
 import { initHeroBrief } from './modules/hero-brief';
+import { initBusinessModal } from './modules/business-modal';
 
 window.bootstrap = { Collapse, Dropdown, Modal, Offcanvas, Tab };
 document.documentElement.classList.remove('no-js');
@@ -25,6 +26,7 @@ initReviews(reduced);
 initQuickBrief();
 initHeroBrief();
 initReveal(reduced);
+initBusinessModal();
 
 // Page-specific modules are code-split and only loaded where needed.
 const lazy = {

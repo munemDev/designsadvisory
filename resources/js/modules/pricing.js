@@ -1,12 +1,12 @@
-import { gsap } from 'gsap';
+import { fadeUp, prefersReducedMotion } from './motion';
 
 export function initPricing() {
     document.querySelectorAll('[data-price-tabs]').forEach((tabs) => {
         tabs.querySelectorAll('[data-bs-toggle="tab"]').forEach((t) =>
             t.addEventListener('shown.bs.tab', () => {
                 const pane = document.querySelector(t.dataset.bsTarget);
-                if (pane && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-                    gsap.from(pane.querySelectorAll('.price-card'), { y: 18, opacity: 0, duration: 0.5, stagger: 0.05, ease: 'expo.out' });
+                if (pane && !prefersReducedMotion()) {
+                    fadeUp(pane.querySelectorAll('.price-card'), { y: 18, duration: 500, stagger: 50 });
                 }
                 if (tabs.dataset.priceTabs === 'hash') history.replaceState(null, '', '#' + t.dataset.bsTarget.slice(1));
             }),

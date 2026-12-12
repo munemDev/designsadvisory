@@ -1,5 +1,7 @@
 // "New or existing business?" popup shown when a visitor opens the site.
 // Appears once per browser session, and never on top of another open modal.
+import { afterPaint } from './motion';
+
 const KEY = 'da-business-modal-seen';
 
 export function initBusinessModal() {
@@ -26,6 +28,6 @@ export function initBusinessModal() {
         if (document.querySelector('.modal.show')) return;
         window.bootstrap.Modal.getOrCreateInstance(el).show();
     };
-    if (document.readyState === 'complete') setTimeout(show, 600);
-    else window.addEventListener('load', () => setTimeout(show, 600), { once: true });
+    if (document.readyState === 'complete') afterPaint(show);
+    else window.addEventListener('load', () => afterPaint(show), { once: true });
 }

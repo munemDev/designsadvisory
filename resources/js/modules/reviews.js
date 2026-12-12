@@ -57,6 +57,12 @@ export function initReviews(reduced) {
 
         let rt;
         window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(renderDots, 150); });
-        renderDots();
+        // Measuring the cards is only worth it once the slider is about to be seen.
+        const near = new IntersectionObserver(([e]) => {
+            if (!e.isIntersecting) return;
+            near.disconnect();
+            renderDots();
+        }, { rootMargin: '300px 0px' });
+        near.observe(root);
     });
 }

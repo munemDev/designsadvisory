@@ -1,18 +1,24 @@
 @extends('layouts.app')
 
 @push('head')
-    <link rel="stylesheet" href="{{ route('logo-maker.fonts') }}">@endpush
+    <link rel="preload" href="{{ asset('assets/images/site/hero/story-loop-poster.webp') }}" as="image" type="image/webp" fetchpriority="high">
+    {{-- Only the logo showcase further down needs these fonts, so they must not block the first paint. --}}
+    <link rel="stylesheet" href="{{ route('logo-maker.fonts') }}" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="{{ route('logo-maker.fonts') }}"></noscript>
+@endpush
 
 @php $img = fn (string $p) => asset('assets/images/site/'.$p); @endphp
+{{-- Smaller copies (-480, -800) sit next to the original .webp --}}
+@php $srcset = fn (string $p, int $full) => $img($p.'-480.webp').' 480w, '.$img($p.'-800.webp').' 800w, '.$img($p.'.webp').' '.$full.'w'; @endphp
 @php $pf = fn (string $p) => asset('assets/images/portfolio/work/'.$p.'.webp'); @endphp
 
 @section('content')
 {{-- 01 · Hero --}}
 <section class="hero hz">
     <div class="hz__panel">
-        <video class="hz__video" autoplay muted loop playsinline preload="metadata" poster="{{ $img('hero/story-loop-poster.webp') }}" aria-hidden="true" tabindex="-1" data-hz-video>
-            <source src="{{ $img('hero/story-loop-540.mp4') }}" type="video/mp4" media="(max-width: 900px)">
-            <source src="{{ $img('hero/story-loop.mp4') }}" type="video/mp4">
+        <video class="hz__video" muted loop playsinline preload="none" poster="{{ $img('hero/story-loop-poster.webp') }}" aria-hidden="true" tabindex="-1" data-hz-video>
+            <source data-src="{{ $img('hero/story-loop-540.mp4') }}" type="video/mp4" media="(max-width: 900px)">
+            <source data-src="{{ $img('hero/story-loop.mp4') }}" type="video/mp4">
         </video>
         <div class="hz__bg" aria-hidden="true"></div>
         <div class="container-site hz__copy">
@@ -67,7 +73,7 @@
                 ['entry/logo-maker', 'Online logo maker', 'Design a logo in minutes', 'Editable concepts built around your business name — not stock thumbnails.', 'Open the logo maker', route('logo-maker.start')],
             ] as [$src, $label, $title, $text, $cta, $href])
                 <a class="entry" href="{{ $href }}">
-                    <span class="entry__media"><img src="{{ $img($src.'.webp') }}" alt="" loading="lazy" width="1200" height="800"></span>
+                    <span class="entry__media"><img src="{{ $img($src.'.webp') }}" srcset="{{ $srcset($src, 1200) }}" sizes="(max-width: 767px) 92vw, 420px" alt="" loading="lazy" width="1200" height="800"></span>
                     <span class="entry__body">
                         <span class="entry__label">{{ $label }}</span>
                         <span class="entry__title">{{ $title }}</span>
@@ -108,9 +114,9 @@
             </div>
         </div>
         <div class="about-x__art reveal" aria-hidden="true">
-            <figure class="about-x__a"><img src="{{ $img('about/collage-stationery.webp') }}" alt="" loading="lazy" width="1400" height="1400"></figure>
-            <figure class="about-x__b"><img src="{{ $img('about/collage-bag.webp') }}" alt="" loading="lazy" width="1000" height="1000"></figure>
-            <figure class="about-x__c"><img src="{{ $img('about/collage-badge.webp') }}" alt="" loading="lazy" width="1000" height="1000"></figure>
+            <figure class="about-x__a"><img src="{{ $img('about/collage-stationery.webp') }}" srcset="{{ $srcset('about/collage-stationery', 1400) }}" sizes="(max-width: 1023px) 72vw, 480px" alt="" loading="lazy" width="1400" height="1400"></figure>
+            <figure class="about-x__b"><img src="{{ $img('about/collage-bag.webp') }}" srcset="{{ $srcset('about/collage-bag', 1000) }}" sizes="(max-width: 1023px) 38vw, 250px" alt="" loading="lazy" width="1000" height="1000"></figure>
+            <figure class="about-x__c"><img src="{{ $img('about/collage-badge.webp') }}" srcset="{{ $srcset('about/collage-badge', 1000) }}" sizes="(max-width: 1023px) 41vw, 280px" alt="" loading="lazy" width="1000" height="1000"></figure>
         </div>
     </div>
 </section>
@@ -191,7 +197,7 @@
                 </div>
             </div>
             <figure class="maker-x__float maker-x__float--1"><img src="{{ $img('maker/cards.webp') }}" alt="" loading="lazy" width="900" height="675"></figure>
-            <figure class="maker-x__float maker-x__float--2"><img src="{{ $img('maker/sign.webp') }}" alt="" loading="lazy" width="900" height="675"></figure>
+            <figure class="maker-x__float maker-x__float--2"><img src="{{ $img('maker/sign.webp') }}" srcset="{{ $srcset('maker/sign', 900) }}" sizes="(max-width: 1023px) 30vw, 200px" alt="" loading="lazy" width="900" height="675"></figure>
         </div>
         <div class="maker-x__copy reveal">
             <p class="kicker">Logo maker &amp; custom design</p>

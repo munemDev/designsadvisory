@@ -1,4 +1,4 @@
-import { gsap } from 'gsap';
+import { fadeUp, prefersReducedMotion } from './motion';
 
 export function initPortfolio() {
     const root = document.querySelector('[data-portfolio]');
@@ -30,9 +30,7 @@ function setupGrid(root) {
             const nodes = [...tpl.content.children];
             if (reset) grid.innerHTML = '';
             grid.append(...nodes);
-            if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-                gsap.from(nodes, { y: 24, opacity: 0, duration: 0.6, stagger: 0.04, ease: 'expo.out' });
-            }
+            if (!prefersReducedMotion()) fadeUp(nodes);
             more.hidden = !data.has_more;
             status.textContent = data.total ? `Showing ${grid.children.length} of ${data.total}` : 'No work in this category yet.';
             const url = new URL(location.href);
@@ -118,8 +116,6 @@ function setupWorkFilter() {
             return show;
         });
         if (count) count.textContent = `Showing ${shown.length} of ${cards.length} projects`;
-        if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-            gsap.fromTo(shown, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.6, stagger: 0.04, ease: 'expo.out' });
-        }
+        if (!prefersReducedMotion()) fadeUp(shown);
     }));
 }

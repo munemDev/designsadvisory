@@ -105,3 +105,5 @@
 .site-header--over:not(.is-scrolled) .header-phone__text small { color: rgba(255,255,255,.55); }
 .site-header--over:not(.is-scrolled) .site-nav .nav-link.active { color: #fff; background: rgba(255,255,255,.12); box-shadow: none; }
 @include media-breakpoint-between(xl, xxl) { .header-phone__text small { display: none; } .site-nav .nav-link { padding-inline: .8rem !important; } }
+// No layout work for the mobile menu while it is closed.
+.offcanvas-nav:not(.show):not(.showing):not(.hiding) { content-visibility: hidden; }

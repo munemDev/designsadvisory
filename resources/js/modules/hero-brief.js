@@ -1,4 +1,5 @@
 import { Modal } from 'bootstrap';
+import { afterPaint } from './motion';
 
 // Homepage banner: focus the business-name field on desktop, then ask
 // "new or existing business?" before opening the brief. Without JS the form simply submits.
@@ -10,8 +11,8 @@ export function initHeroBrief() {
     const el = document.getElementById('stageModal');
 
     // Desktop only: on phones autofocus pops the keyboard over the page before people have read it.
-    if (input && window.matchMedia('(min-width: 992px) and (pointer: fine)').matches && window.scrollY < 50 && !location.hash) {
-        input.focus({ preventScroll: true });
+    if (input && window.matchMedia('(min-width: 992px) and (pointer: fine)').matches && !location.hash) {
+        afterPaint(() => { if (window.scrollY < 50) input.focus({ preventScroll: true }); });
     }
 
     if (!el || !stage) return;

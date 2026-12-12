@@ -490,3 +490,15 @@
 .stage-opt small { color: var(--muted, #5b6670); font-size: .875rem; line-height: 1.4; }
 .stage-opt:hover, .stage-opt:focus-visible { border-color: var(--primary); box-shadow: 0 0 0 4px rgba(0,200,150,.16); transform: translateY(-2px); outline: 0; }
 @media (max-width: 480px) { .stage-modal__opts { grid-template-columns: 1fr; } .stage-opt { flex-direction: row; flex-wrap: wrap; justify-content: flex-start; text-align: left; column-gap: .75rem; } .stage-opt svg { margin: 0; } .stage-opt small { flex-basis: 100%; padding-left: calc(28px + .75rem); } }
+
+// Hero entrance: CSS only, and the text is never transparent, so it counts as painted straight away.
+@keyframes hz-line { from { transform: translateY(110%); } }
+@keyframes hz-rise { from { transform: translateY(20px); } }
+@media (prefers-reduced-motion: no-preference) {
+    .hz__title .line > span { animation: hz-line .9s var(--ease-out) backwards; }
+    .hz__title .line + .line > span { animation-delay: .08s; }
+    .hz .hero__lead, .hz__form, .hz__alt { animation: hz-rise .8s var(--ease-out); }
+}
+
+// Homepage sections below the hero are only laid out and painted when they get close to the screen.
+.hero.hz ~ .sx { content-visibility: auto; contain-intrinsic-size: auto 900px; }
